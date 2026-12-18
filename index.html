@@ -20,7 +20,87 @@ aside img{width:100%;max-height:440px;object-fit:contain;background:#f1f0ec;bord
 #gallery::backdrop{background:#29282188}.gallery-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.gallery-top h2{margin:0;font:26px Georgia}.gallery-top button,.filters button{width:auto;height:auto;padding:9px 12px;border:1px solid #ddd8cd;border-radius:8px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filters button[aria-pressed=true]{background:#e6ecd9;border-color:#718454}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.gallery-card{display:flex;flex-direction:column;gap:5px;text-align:left;border:1px solid #ddd8cd;border-radius:10px;padding:9px;color:#292821;font-size:12px;font-weight:normal}.gallery-card img{width:100%;height:200px;object-fit:contain;background:#f6f4ef;border-radius:5px}.gallery-card strong{font-size:13px}.gallery-card small{color:#666}.gallery-card:hover{background:#f3f5ed}
 </style>
 <style>input,select,textarea{box-sizing:border-box;width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ccc;border-radius:6px;font:inherit} .action{width:auto;height:auto;background:#68764d;color:white;border-radius:7px;padding:10px 14px;margin:4px}.action:hover{background:#46553b}label{display:block} .tools{margin:15px 0}#status{white-space:pre-wrap}dialog{max-width:90vw;border:1px solid #ddd;border-radius:12px}figure{margin:10px 0} .gallery-card{height:auto}</style>
-<style> *{box-sizing:border-box} [hidden]{display:none!important} header{display:flex;align-items:center;justify-content:space-between;gap:12px} #menu{position:relative} #menu summary{cursor:pointer;font-size:26px;padding:8px;list-style:none} #menu button{position:absolute;right:0;z-index:10;white-space:nowrap} .switch{display:flex;gap:8px;margin:8px 0 14px}.switch button{min-height:44px;border:1px solid #ddd8cd;border-radius:8px}.switch button[aria-pressed=true]{background:#68764d;color:white} .wrap{max-width:100%;overscroll-behavior:contain} table{border-collapse:separate;border-spacing:0} th{z-index:2} th:first-child{z-index:3} td:first-child{z-index:1} .layout>*{min-width:0} #zoom{width:100%;max-width:100%;height:100%;max-height:100%;background:#222;padding:10px} #zoom img{width:100%;height:calc(100% - 60px);object-fit:contain} #detail img{cursor:zoom-in} dialog::backdrop{background:#29282188} .camera{display:none} @media(max-width:760px){body{padding:12px}h1{font-size:32px}.tools #add{width:100%;margin:0;min-height:48px}section,aside{padding:12px}.layout{display:block}.layout aside{margin-top:12px}.wrap{max-height:62dvh}th,td{min-width:65px;height:48px;font-size:12px}th:first-child,td:first-child{min-width:112px;max-width:112px}.glazehead{min-height:44px}input,select,textarea{font-size:16px;min-height:44px}dialog,#gallery{width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:88dvh;padding:14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-card img{height:150px}.camera{display:block}.action{min-height:44px} } </style><main><header><h1>Glasurproben</h1><details id="menu"><summary aria-label="Menü">☰</summary><button class="action" id="admin">Administration</button></details></header><div class="tools"><button class="action" id="add">+ Glasurprobe hinzufügen</button><p id="status" role="status"></p></div><div class="layout"><section><h2 id="viewTitle">Glasur-Matrix</h2><p class="muted">Links: 1. Schicht (unten). Oben: 2. Schicht (darüber). Glasurnamen öffnen die Galerie.</p><label>Tonart anzeigen<select id="clayFilter"><option value="all">Alle Tonarten</option><option>Weiß</option><option>Spotted</option><option>Grau</option></select></label><label>Glasur suchen<input id="search" type="search" placeholder="Glasurname …"></label><div class="switch"><button id="matrixView" aria-pressed="true">Matrix</button><button id="galleryView" aria-pressed="false">Galerie</button></div><div class="wrap" id="matrixWrap"><table id="m"></table></div><div id="mobileGallery" class="gallery-grid" hidden></div><p id="count"></p></section><aside id="detail">Wähle eine Kombination aus.</aside></div></main>
+<style> *{box-sizing:border-box} [hidden]{display:none!important} header{display:flex;align-items:center;justify-content:space-between;gap:12px} #menu{position:relative} #menu summary{cursor:pointer;font-size:26px;padding:8px;list-style:none} #menu button{position:absolute;right:0;z-index:10;white-space:nowrap} .switch{display:flex;gap:8px;margin:8px 0 14px}.switch button{min-height:44px;border:1px solid #ddd8cd;border-radius:8px}.switch button[aria-pressed=true]{background:#68764d;color:white} .wrap{max-width:100%;overscroll-behavior:contain} table{border-collapse:separate;border-spacing:0} th{z-index:2} th:first-child{z-index:3} td:first-child{z-index:1} .layout>*{min-width:0} #zoom{width:100%;max-width:100%;height:100%;max-height:100%;background:#222;padding:10px} #zoom img{width:100%;height:calc(100% - 60px);object-fit:contain} #detail img{cursor:zoom-in} dialog::backdrop{background:#29282188} .camera{display:none} @media(max-width:760px){body{padding:12px}h1{font-size:32px}.tools #add{width:100%;margin:0;min-height:48px}section,aside{padding:12px}.layout{display:block}.layout aside{margin-top:12px}.wrap{max-height:62dvh}th,td{min-width:65px;height:48px;font-size:12px}th:first-child,td:first-child{min-width:112px;max-width:112px}.glazehead{min-height:44px}input,select,textarea{font-size:16px;min-height:44px}dialog,#gallery{width:calc(100% - 20px);max-width:calc(100% - 20px);max-height:88dvh;padding:14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-card img{height:150px}.camera{display:block}.action{min-height:44px} } </style>
+<style>
+#collectionTabs{margin:18px 0 0;max-width:560px}
+#ownPanel{margin-top:18px}
+.own-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.own-heading h2{font:26px Georgia;margin:0}
+.own-heading .action{margin:0}
+.own-filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0 0}
+#ownGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.own-card{height:auto;min-width:0;overflow-wrap:anywhere}
+.own-card img{height:210px}
+.own-card strong{font-size:15px}
+.own-card small{line-height:1.4}
+#ownStatus,#ownFormStatus{white-space:pre-wrap;overflow-wrap:anywhere}
+#ownDetail,#ownUpload{width:min(650px,calc(100% - 24px));max-height:88dvh;overflow:auto;color:#292821}
+#ownUpload h2,#ownDetail h2{font:26px Georgia;margin:6px 0 14px;overflow-wrap:anywhere}
+#ownUpload fieldset{border:1px solid #ddd8cd;border-radius:10px;padding:12px;margin:10px 0}
+#ownUpload legend{font-weight:bold;padding:0 6px}
+.own-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ownPictures{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#ownPictures button{height:auto;padding:0;border-radius:8px;overflow:hidden;background:#f6f4ef}
+#ownPictures img{display:block;width:100%;height:280px;object-fit:contain;cursor:zoom-in}
+#ownInfo{margin:16px 0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5}
+#ownInfo dt{font-weight:bold}
+#ownInfo dd{margin:0 0 10px}
+#ownUpload .muted{font-size:13px}
+.own-actions{display:flex;flex-wrap:wrap;gap:4px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){
+ #collectionTabs{max-width:none}
+ #collectionTabs button{font-size:14px}
+ .own-heading .action{width:100%;min-height:48px}
+ .own-filters{grid-template-columns:1fr;gap:0}
+ #ownGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .own-card img{height:150px}
+ .own-form-row{grid-template-columns:1fr;gap:0}
+ #ownPictures{grid-template-columns:1fr}
+}
+</style>
+<main><header><h1>Glasurproben</h1><details id="menu"><summary aria-label="Menü">☰</summary><button class="action" id="admin">Administration</button></details></header>
+<nav class="switch" id="collectionTabs" aria-label="Glasursammlungen">
+<button type="button" id="studioTab" aria-pressed="true" aria-controls="studioPanel">Studioglasuren</button>
+<button type="button" id="ownTab" aria-pressed="false" aria-controls="ownPanel">Eigene Glasuren</button>
+</nav>
+<div id="studioPanel"><div class="tools"><button class="action" id="add">+ Glasurprobe hinzufügen</button><p id="status" role="status"></p></div><div class="layout"><section><h2 id="viewTitle">Glasur-Matrix</h2><p class="muted">Links: 1. Schicht (unten). Oben: 2. Schicht (darüber). Glasurnamen öffnen die Galerie.</p><label>Tonart anzeigen<select id="clayFilter"><option value="all">Alle Tonarten</option><option>Weiß</option><option>Spotted</option><option>Grau</option></select></label><label>Glasur suchen<input id="search" type="search" placeholder="Glasurname …"></label><div class="switch"><button id="matrixView" aria-pressed="true">Matrix</button><button id="galleryView" aria-pressed="false">Galerie</button></div><div class="wrap" id="matrixWrap"><table id="m"></table></div><div id="mobileGallery" class="gallery-grid" hidden></div><p id="count"></p></section><aside id="detail">Wähle eine Kombination aus.</aside></div></div>
+<section id="ownPanel" hidden aria-labelledby="ownHeading">
+<div class="own-heading"><h2 id="ownHeading">Eigene Glasuren</h2><button class="action" id="ownAdd" type="button">+ Eigene Probe hinzufügen</button></div>
+<p class="muted">Glasuren und Kombinationen außerhalb der Studiosammlung. Alle können sie ansehen und eigene Proben ergänzen.</p>
+<div class="own-filters">
+<label>Glasur oder Hersteller suchen<input id="ownSearch" type="search" placeholder="z. B. Glasurname oder Hersteller …"></label>
+<label>Tonart anzeigen<select id="ownClayFilter"><option value="all">Alle Tonarten</option><option>Weiß</option><option>Spotted</option><option>Grau</option><option>Andere</option><option>Nicht angegeben</option></select></label>
+</div>
+<p id="ownStatus" role="status"></p><div id="ownGrid"></div>
+<button class="action" id="ownReload" type="button" hidden>Erneut laden</button>
+</section></main>
+<dialog id="ownDetail"><div class="gallery-top"><h2 id="ownDetailTitle">Glasurprobe</h2><button id="ownDetailClose" type="button">Schließen ×</button></div>
+<div id="ownPictures"></div><dl id="ownInfo"></dl><div class="own-actions" id="ownAdminActions" hidden>
+<button class="action" type="button" id="ownEdit">Bearbeiten</button><button class="action" type="button" id="ownDelete">Löschen</button></div>
+<button class="action" id="ownBack" type="button">← Zurück zu eigenen Glasuren</button></dialog>
+<dialog id="ownUpload"><form id="ownForm">
+<h2 id="ownFormTitle">Eigene Glasurprobe hinzufügen</h2>
+<p class="muted">Glasurnamen sind frei eintragbar. Auch Kombinationen mit Studioglasuren sind möglich.</p>
+<datalist id="ownGlazeNames"></datalist>
+<fieldset><legend>1. Schicht (unten)</legend>
+<label>Glasur *<input id="ownLayer1" required maxlength="120" list="ownGlazeNames" placeholder="Glasurname"></label>
+<label>Hersteller / Farbcode (optional)<input id="ownBrand1" maxlength="120" placeholder="Hersteller, Nummer …"></label></fieldset>
+<fieldset><legend>2. Schicht (optional)</legend>
+<label>Glasur<input id="ownLayer2" maxlength="120" list="ownGlazeNames" placeholder="Glasurname"></label>
+<label>Hersteller / Farbcode<input id="ownBrand2" maxlength="120"></label></fieldset>
+<fieldset id="ownThird"><legend>3. Schicht (optional)</legend>
+<label>Glasur<input id="ownLayer3" maxlength="120" list="ownGlazeNames" placeholder="Glasurname"></label>
+<label>Hersteller / Farbcode<input id="ownBrand3" maxlength="120"></label></fieldset>
+<div class="own-form-row"><label>Tonart<select id="ownClay"><option value="Nicht angegeben">Bitte auswählen</option><option>Weiß</option><option>Spotted</option><option>Grau</option><option>Andere</option></select></label>
+<label>Brenntemperatur (optional)<input id="ownTemp" maxlength="60" placeholder="z. B. 1240 °C"></label></div>
+<label>Name / Kürzel (optional)<input id="ownAuthor" maxlength="80" placeholder="Wird öffentlich angezeigt"></label>
+<label>Bemerkungen<textarea id="ownNotes" rows="3" maxlength="2000" placeholder="z. B. Anzahl der Aufträge, Ergebnis …"></textarea></label>
+<div id="ownPhotoInputs"><label>Fotos (1–5)<input type="file" id="ownFiles" accept="image/*" multiple></label>
+<label class="camera">Direkt fotografieren<input type="file" id="ownCamera" accept="image/*" capture="environment"></label>
+<p class="muted">Fotos werden beim Hochladen automatisch verkleinert. Bitte nur eigene Fotos hochladen.</p></div>
+<p id="ownFormStatus" role="status"></p><div class="own-actions">
+<button type="submit" class="action" id="ownSave">Speichern</button><button type="button" class="action" id="ownCancel">Abbrechen</button></div></form></dialog>
 <dialog id="gallery"><div class="gallery-top"><h2 id="galleryTitle"></h2><button onclick="gallery.close()">Schließen ×</button></div><div class="filters"><button onclick="renderGallery('bottom')">1. Schicht</button><button onclick="renderGallery('top')">2. Schicht</button><button onclick="renderGallery('all')">Alle</button></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
 <dialog id="upload"><form id="uf"><h2>Neue Glasurprobe</h2><label>1. Schicht (unten)<select id="unten"></select></label><label>2. Schicht (oben)<select id="oben"></select></label><label>Tonart<select id="tonart" required><option value="">Bitte auswählen</option><option>Weiß</option><option>Spotted</option><option>Grau</option></select></label><label>Foto<input id="file" type="file" accept="image/*"></label><label class="camera">Direkt fotografieren<input id="camera" type="file" accept="image/*" capture="environment"></label><label>Bemerkungen<textarea id="notes" maxlength="2000"></textarea></label><button class="action">Speichern</button><button type="button" class="action" onclick="upload.close()">Abbrechen</button></form></dialog>
 <dialog id="ad"><h2>Administration</h2><form id="login"><label>E-Mail<input id="email" type="email" required></label><label>Passwort<input id="pw" type="password" required></label><button class="action">Anmelden</button></form><div id="manage" hidden><button class="action" id="import">59 bisherige Proben importieren</button><button class="action" id="newglaze">Neue Glasur</button><button class="action" id="logout">Abmelden</button></div><button class="action" onclick="ad.close()">Schließen</button></dialog>
@@ -39,11 +119,135 @@ function renderGallery(role=selectedRole){selectedRole=role;for(const [i,b] of [
 $('m').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.g!==undefined){selectedGlaze=glazes[b.dataset.g];renderGallery(b.dataset.role);$('gallery').showModal()}else {galleryReturn=null;show(glazes[b.dataset.a],glazes[b.dataset.b]);if(matchMedia('(max-width:760px)').matches)$('detail').scrollIntoView({block:'start'})}};function openUpload(a,b){$('uf').reset();$('unten').value=a||glazes[0];$('oben').value=b||glazes[1];$('tonart').value=$('clayFilter').value==='all'?'':$('clayFilter').value;$('upload').showModal()}$('add').onclick=()=>openUpload();
 async function compress(f){const im=await createImageBitmap(f),c=document.createElement('canvas');let scale=Math.min(1,1200/Math.max(im.width,im.height));const encode=(type,q)=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Bild nicht lesbar')),type,q));try{for(let attempt=0;attempt<4;attempt++){c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);for(const q of [.8,.72,.64]){let blob=await encode('image/webp',q);if(blob.type!=='image/webp')blob=await encode('image/jpeg',q);if(blob.size<=250*1024||attempt===3&&q===.64)return blob}scale*=.8}}finally{im.close()}}
 $('uf').onsubmit=async e=>{e.preventDefault();let a=$('unten').value,b=$('oben').value;if(a===b)return alert('Bitte zwei verschiedene Glasuren wählen.');if(!$('camera').files[0]&&!$('file').files[0])return alert('Bitte ein Foto auswählen oder aufnehmen.');let btn=e.submitter;btn.disabled=true;try{let id=crypto.randomUUID(),blob=await compress(($('camera').files[0]||$('file').files[0])),foto=id+(blob.type==='image/webp'?'.webp':'.jpg');check(await db.storage.from('glasurfotos').upload(foto,blob,{contentType:blob.type}));check(await db.from('glasurproben').insert({id,unten:a,oben:b,foto,tonart:$('tonart').value,bemerkungen:$('notes').value}));$('clayFilter').value=$('tonart').value;$('upload').close();await refresh();show(a,b);status('Glasurprobe gespeichert.')}catch(e){alert(e.message)}finally{btn.disabled=false}};
-function auth(s){admin=s?.user.id==='2304f811-f143-4c5f-990d-8a13e1f56555';$('manage').hidden=!admin;$('login').hidden=admin;if(pair)show(...pair)}db.auth.getSession().then(r=>auth(r.data.session));db.auth.onAuthStateChange((_,s)=>auth(s));$('admin').onclick=()=>$('ad').showModal();$('login').onsubmit=async e=>{e.preventDefault();try{let r=check(await db.auth.signInWithPassword({email:$('email').value,password:$('pw').value}));$('pw').value='';auth(r.session)}catch(e){alert(e.message)}};$('logout').onclick=()=>db.auth.signOut();
+function auth(s){admin=s?.user.id==='2304f811-f143-4c5f-990d-8a13e1f56555';$('manage').hidden=!admin;$('login').hidden=admin;if(pair)show(...pair);updateOwnAdmin()}db.auth.getSession().then(r=>auth(r.data.session));db.auth.onAuthStateChange((_,s)=>auth(s));$('admin').onclick=()=>$('ad').showModal();$('login').onsubmit=async e=>{e.preventDefault();try{let r=check(await db.auth.signInWithPassword({email:$('email').value,password:$('pw').value}));$('pw').value='';auth(r.session)}catch(e){alert(e.message)}};$('logout').onclick=()=>db.auth.signOut();
 $('import').onclick=async e=>{if(!admin||!loaded)return alert('Datenbank noch nicht erreichbar.');e.target.disabled=true;try{let i=0;for(const r of seeds){if(!remote.some(x=>x.id===r.id)){let blob=await (await fetch(r.data)).blob();let uploaded=await db.storage.from('glasurfotos').upload(r.foto,blob);if(uploaded.error&&!/already exists|duplicate/i.test(uploaded.error.message))throw uploaded.error;let {data,...record}=r;check(await db.from('glasurproben').insert(record))}status(`Import: ${++i}/59`)}await refresh();status('59 Proben importiert.')}catch(e){status('Import unterbrochen: '+e.message)}finally{e.target.disabled=false}};
 $('newglaze').onclick=async()=>{let name=prompt('Name der Glasur')?.trim();if(!name)return;try{check(await db.from('glasuren').insert({name}));await refresh()}catch(e){alert(e.message)}};
 $('detail').onclick=async e=>{let id=e.target.dataset.edit||e.target.dataset.del;if(!admin||!id)return;let r=remote.find(x=>x.id===id);if(!r)return;try{if(e.target.dataset.del){if(!confirm('Probe endgültig löschen?'))return;check(await db.from('glasurproben').delete().eq('id',id));check(await db.storage.from('glasurfotos').remove([r.foto]));}else{let a=prompt('Untere Glasur',r.unten),b=prompt('Obere Glasur',r.oben),n=prompt('Bemerkungen',r.bemerkungen);if(a===null||b===null||n===null)return;let t=prompt('Tonart: Weiß, Spotted oder Grau',r.tonart);if(t===null)return;if(!['Weiß','Spotted','Grau'].includes(t))return alert('Ungültige Tonart');if(!glazes.includes(a)||!glazes.includes(b)||a===b)return alert('Ungültige Glasuren');check(await db.from('glasurproben').update({unten:a,oben:b,bemerkungen:n,tonart:t}).eq('id',id))}await refresh()}catch(e){alert(e.message)}};
 let currentView=matchMedia('(max-width:760px)').matches?'gallery':'matrix';
 function renderMobile(){const q=$('search').value.trim().toLocaleLowerCase('de');const matches=g=>g.toLocaleLowerCase('de').includes(q);$('mobileGallery').innerHTML='';for(const g of glazes.filter(matches)){const rows=visible().filter(r=>r.unten===g||r.oben===g);const b=document.createElement('button');b.className='gallery-card';b.innerHTML=(rows.length?`<img loading="lazy" alt="Glasurprobe" src="${esc(source(rows[0]))}">`:'')+`<strong>${esc(g)}</strong><small>${rows.length} Proben</small>`;b.onclick=()=>{selectedGlaze=g;renderGallery('all');$('gallery').showModal()};$('mobileGallery').append(b)}if(!$('mobileGallery').children.length)$('mobileGallery').textContent='Keine Glasur gefunden.';const table=$('m');for(const row of table.rows){if(row.rowIndex)row.hidden=!!q&&!matches(glazes[row.rowIndex-1]);for(let j=1;j<row.cells.length;j++)row.cells[j].hidden=!!q&&!matches(glazes[j-1])} }
 function setView(v){currentView=v;$('matrixWrap').hidden=v!=='matrix';$('mobileGallery').hidden=v!=='gallery';$('matrixView').setAttribute('aria-pressed',v==='matrix');$('galleryView').setAttribute('aria-pressed',v==='gallery');$('viewTitle').textContent=v==='matrix'?'Glasur-Matrix':'Glasur-Galerie'}
+
+// Eigene Glasuren: eigene Tabelle und eigener Foto-Speicher, keine Verbindung zur Studiomatrix.
+const OWN_TABLE='eigene_glasurproben', OWN_BUCKET='eigene-glasurfotos';
+let ownRows=[], ownLoaded=false, ownLoading=false, ownSelected=null, ownEditing=null, ownBusy=false;
+const ownText=id=>$(id).value.trim();
+const ownLayers=r=>[r.schicht1,r.schicht2,r.schicht3].filter(Boolean);
+const ownTitle=r=>ownLayers(r).join(' + ');
+const ownPhoto=path=>db.storage.from(OWN_BUCKET).getPublicUrl(path).data.publicUrl;
+function setCollection(which){
+ const studio=which==='studio';
+ $('studioPanel').hidden=!studio;$('ownPanel').hidden=studio;
+ $('studioTab').setAttribute('aria-pressed',String(studio));$('ownTab').setAttribute('aria-pressed',String(!studio));
+ if(!studio)refreshOwn();
+}
+$('studioTab').onclick=()=>setCollection('studio');
+$('ownTab').onclick=()=>setCollection('own');
+function renderOwn(){
+ if(!ownLoaded)return;
+ const q=ownText('ownSearch').toLocaleLowerCase('de');
+ const clay=$('ownClayFilter').value;
+ const grid=$('ownGrid');grid.replaceChildren();
+ const rows=ownRows.filter(r=>(clay==='all'||r.tonart===clay)&&[...ownLayers(r),r.hersteller1,r.hersteller2,r.hersteller3,r.name,r.bemerkungen,r.brenntemperatur].join(' ').toLocaleLowerCase('de').includes(q));
+ for(const r of rows){
+  const card=document.createElement('button');card.className='gallery-card own-card';card.type='button';
+  card.innerHTML=`<img loading="lazy" decoding="async" alt="Glasurprobe: ${esc(ownTitle(r))}" src="${esc(ownPhoto(r.fotos[0]))}"><strong>${esc(ownTitle(r))}</strong><small>${esc([r.hersteller1,r.hersteller2,r.hersteller3].filter(Boolean).join(' · '))}</small><small>${esc(r.tonart)}${r.fotos.length>1?' · '+r.fotos.length+' Fotos':''}</small>`;
+  card.onclick=()=>showOwn(r);grid.append(card);
+ }
+ $('ownStatus').textContent=rows.length===0?(ownRows.length?'Keine passenden Proben gefunden.':'Noch keine eigenen Glasurproben vorhanden. Füge die erste Probe hinzu!'):`${rows.length} ${rows.length===1?'Probe':'Proben'}`;
+}
+async function refreshOwn(){
+ if(ownLoading)return;
+ ownLoading=true;$('ownStatus').textContent='Proben werden geladen …';$('ownReload').hidden=true;
+ try{
+  const result=[];for(let start=0;;start+=200){
+   const page=check(await db.from(OWN_TABLE).select('*').order('erstellt_am',{ascending:false}).order('id',{ascending:false}).range(start,start+199));
+   result.push(...page);if(page.length<200)break;
+  }
+  ownRows=result;ownLoaded=true;renderOwn();
+ }catch(e){$('ownStatus').textContent='Eigene Glasuren konnten nicht geladen werden: '+(e.message||e);$('ownReload').hidden=false}
+ finally{ownLoading=false;}
+}
+$('ownSearch').oninput=renderOwn;$('ownClayFilter').onchange=renderOwn;$('ownReload').onclick=refreshOwn;
+function updateOwnAdmin(){$('ownAdminActions').hidden=!admin||!ownSelected}
+function showOwn(r){
+ ownSelected=r;$('ownDetailTitle').textContent=ownTitle(r);
+ const pictures=$('ownPictures');pictures.replaceChildren();
+ for(const path of r.fotos){
+  const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Foto vergrößern');
+  const img=document.createElement('img');img.src=ownPhoto(path);img.alt='Foto der Glasurprobe';button.append(img);pictures.append(button);
+  button.onclick=()=>{$('zoomImage').src=img.src;$('zoom').showModal()};
+ }
+ const info=$('ownInfo');info.replaceChildren();
+ const add=(label,value)=>{if(!value)return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;info.append(dt,dd)};
+ for(let i=1;i<=3;i++)if(r['schicht'+i])add(i+'. Schicht',r['schicht'+i]+(r['hersteller'+i]?' · '+r['hersteller'+i]:''));
+ add('Tonart',r.tonart);add('Brenntemperatur',r.brenntemperatur);add('Name / Kürzel',r.name);add('Bemerkungen',r.bemerkungen);
+ updateOwnAdmin();if(!$('ownDetail').open)$('ownDetail').showModal();$('ownDetail').scrollTop=0;
+}
+$('ownDetailClose').onclick=$('ownBack').onclick=()=> $('ownDetail').close();
+$('ownDetail').addEventListener('close',()=>{ownSelected=null;updateOwnAdmin()});
+const ownFields={schicht1:'ownLayer1',schicht2:'ownLayer2',schicht3:'ownLayer3',hersteller1:'ownBrand1',hersteller2:'ownBrand2',hersteller3:'ownBrand3',tonart:'ownClay',brenntemperatur:'ownTemp',name:'ownAuthor',bemerkungen:'ownNotes'};
+function openOwnForm(record=null){
+ ownEditing=record;$('ownForm').reset();$('ownFormStatus').textContent='';
+ $('ownGlazeNames').replaceChildren(...glazes.map(g=>{const option=document.createElement('option');option.value=g;return option}));
+ $('ownFormTitle').textContent=record?'Eigene Glasurprobe bearbeiten':'Eigene Glasurprobe hinzufügen';
+ $('ownPhotoInputs').hidden=!!record;
+ if(record)for(const [field,id] of Object.entries(ownFields))$(id).value=record[field]??'';
+ else if($('ownClayFilter').value!=='all')$('ownClay').value=$('ownClayFilter').value;
+ $('ownUpload').showModal();
+}
+$('ownAdd').onclick=()=>openOwnForm();
+$('ownEdit').onclick=()=>{if(admin&&ownSelected)openOwnForm(ownSelected)};
+$('ownFiles').onchange=()=>{if($('ownFiles').files.length)$('ownCamera').value=''};
+$('ownCamera').onchange=()=>{if($('ownCamera').files.length)$('ownFiles').value=''};
+$('ownCancel').onclick=()=>{if(!ownBusy)$('ownUpload').close()};
+$('ownUpload').addEventListener('cancel',e=>{if(ownBusy)e.preventDefault()});
+$('ownForm').onsubmit=async e=>{
+ e.preventDefault();if(ownBusy)return;
+ const record=Object.fromEntries(Object.entries(ownFields).map(([field,id])=>[field,ownText(id)]));
+ if(!record.schicht1)return $('ownFormStatus').textContent='Bitte den Namen der ersten Glasur eingeben.';
+ if(record.schicht3&&!record.schicht2)return $('ownFormStatus').textContent='Bitte zuerst die zweite Schicht angeben.';
+ if((record.hersteller2&&!record.schicht2)||(record.hersteller3&&!record.schicht3))return $('ownFormStatus').textContent='Zu jedem Hersteller bitte auch einen Glasurnamen angeben.';
+ const files=Array.from($('ownCamera').files.length?$('ownCamera').files:$('ownFiles').files);
+ if(!ownEditing&&(files.length<1||files.length>5))return $('ownFormStatus').textContent='Bitte 1 bis 5 Fotos auswählen oder ein Foto aufnehmen.';
+ if(ownEditing&&!admin)return $('ownFormStatus').textContent='Nur die Administration kann Proben bearbeiten.';
+ ownBusy=true;$('ownSave').disabled=$('ownCancel').disabled=true;
+ let saved=null;
+ try{
+  if(ownEditing){
+   $('ownFormStatus').textContent='Änderungen werden gespeichert …';
+   saved=check(await db.from(OWN_TABLE).update(record).eq('id',ownEditing.id).select().single());
+  }else{
+   check(await db.from(OWN_TABLE).select('id').limit(1));
+   const id=crypto.randomUUID(),fotos=[],blobs=[];
+   // Erst alle Fotos komprimieren, damit ungültige Dateien noch keinen Upload auslösen.
+   for(let i=0;i<files.length;i++){
+    $('ownFormStatus').textContent=`Foto ${i+1} von ${files.length} wird verkleinert …`;
+    const blob=await compress(files[i]);if(blob.size>5*1024*1024)throw Error('Das Foto ist zu groß.');
+    blobs.push(blob);fotos.push(id+'-'+(i+1)+(blob.type==='image/webp'?'.webp':'.jpg'));
+   }
+   for(let i=0;i<blobs.length;i++){
+    $('ownFormStatus').textContent=`Foto ${i+1} von ${blobs.length} wird hochgeladen …`;
+    check(await db.storage.from(OWN_BUCKET).upload(fotos[i],blobs[i],{contentType:blobs[i].type}));
+   }
+   saved=check(await db.from(OWN_TABLE).insert({...record,id,fotos}).select().single());
+  }
+  $('ownUpload').close();
+  $('ownSearch').value='';$('ownClayFilter').value='all';
+  ownRows=[saved,...ownRows.filter(r=>r.id!==saved.id)];ownLoaded=true;renderOwn();
+  showOwn(saved);await refreshOwn();
+ }catch(e){$('ownFormStatus').textContent='Speichern fehlgeschlagen: '+(e.message||e)}
+ finally{ownBusy=false;$('ownSave').disabled=$('ownCancel').disabled=false}
+};
+$('ownDelete').onclick=async()=>{
+ if(!admin||!ownSelected||!confirm('Diese eigene Glasurprobe mit allen Fotos endgültig löschen?'))return;
+ const r=ownSelected;$('ownDelete').disabled=$('ownEdit').disabled=true;
+ try{
+  check(await db.from(OWN_TABLE).delete().eq('id',r.id));
+  const result=await db.storage.from(OWN_BUCKET).remove(r.fotos);
+  $('ownDetail').close();ownRows=ownRows.filter(x=>x.id!==r.id);renderOwn();await refreshOwn();
+  if(result.error)alert('Die Probe wurde gelöscht, aber nicht alle Fotos: '+result.error.message);
+ }catch(e){alert(e.message||e)}
+ finally{$('ownDelete').disabled=$('ownEdit').disabled=false}
+};
+
 $('matrixView').onclick=()=>setView('matrix');$('galleryView').onclick=()=>setView('gallery');$('search').oninput=()=>{if($('search').value.trim())setView('gallery');renderMobile()};$('camera').onchange=()=>{if($('camera').files.length)$('file').value=''};$('file').onchange=()=>{if($('file').files.length)$('camera').value=''};$('detail').addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('zoomImage').src=e.target.src;$('zoom').showModal()}});$('zoomClose').onclick=()=>$('zoom').close();$('admin').addEventListener('click',()=>$('menu').open=false);setView(currentView);draw();refresh();</script></html>
